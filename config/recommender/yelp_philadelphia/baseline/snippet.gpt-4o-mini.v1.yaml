@@ -1,0 +1,46 @@
+# Faiss for review snippets
+# Question prompt v2
+# Top-k: 100
+# Scoring: RRF
+llm:
+  type: openai
+  model_name: gpt-4o-mini-2024-07-18
+  params:
+    temperature: 0
+    max_tokens: 1024
+    seed: 0
+  system_message: "You are a Recommender chatting with a Seeker to provide restaurant recommendation. Your task is to ask questions for understanding the Seeker's preference."
+  prompt: |-
+    # Role-Play Task: Recommender
+    You will play the role of a Recommender helping a Seeker find a restaurant that suits the Seeker's preferences.
+
+    Based on the conversation log provided below, identify the most relevant aspect of the Seeker's preferences that will help refine the search for a suitable restaurant. Your question should focus only on one topic. Do not ask about multiple topics at once.
+
+    **Dialogue Context:**
+    {context}
+    Recommender:
+
+    Now, generate a response in the role of the Recommender.
+
+    **Response Guidelines:**
+
+    - Your response should be concise, typically one sentence. Avoid asking multiple questions at once.
+    - Do not ask for a restaurant name or any personal or street names.
+encoder:
+  type: sentence-transformer
+  model_name: BAAI/bge-base-en-v1.5
+index:
+  type: faiss
+  target: snippet
+  top_k: 100
+  path_index: data/yelp_philadelphia/split-v1/snippets.gpt-4o-mini.v1.faiss
+  path_ids: data/yelp_philadelphia/split-v1/snippets.gpt-4o-mini.v1.snippet_ids.pkl
+  path_id2iids: data/yelp_philadelphia/split-v1/snippets.gpt-4o-mini.v1.sid2iids.pkl
+  path_iid2ids: data/yelp_philadelphia/split-v1/snippets.gpt-4o-mini.v1.iid2sids.pkl
+  path_id2rids: data/yelp_philadelphia/split-v1/snippets.gpt-4o-mini.v1.sid2rids.pkl
+  path_rid2ids: data/yelp_philadelphia/split-v1/snippets.gpt-4o-mini.v1.rid2sids.pkl
+  path_snippets: data/yelp_philadelphia/split-v1/snippets.gpt-4o-mini.v1.jsonl.gz
+  path_reviews: data/yelp_philadelphia/split-v1/reviews.parquet
+scorer:
+  type: RRF  # reciprocal rank fusion
+  k: 60
