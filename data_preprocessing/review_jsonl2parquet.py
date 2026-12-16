@@ -11,14 +11,14 @@ parser.add_argument(
     "-r",
     "--reviews",
     dest="path_reviews",
-    default="data/yelp_philadelphia/reviews.filtered-v1.jsonl.gz",
+    default="data/yelp_philadelphia/reviews.filtered.jsonl.gz",
     help="Path to the review JSONL file",
 )
 parser.add_argument(
     "-o",
     "--output",
     dest="path_output",
-    default="data/yelp_philadelphia/reviews.filtered-v1.parquet",
+    default="data/yelp_philadelphia/reviews.filtered.parquet",
     help="Path to the output Parquet file",
 )
 args = parser.parse_args()

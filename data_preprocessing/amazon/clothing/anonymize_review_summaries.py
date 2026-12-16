@@ -199,7 +199,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--items",
         dest="path_items",
-        default="data/amazon_clothing/items.filtered-v1.jsonl.gz",
+        default="data/amazon_clothing/items.filtered.jsonl.gz",
         help="Path to the Amazon clothing items file (.jsonl.gz)",
     )
     parser.add_argument("--seed", type=int, default=0, help="Random seed")

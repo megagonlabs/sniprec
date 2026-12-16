@@ -21,8 +21,8 @@ Usage:
     uv run python run_experiments.py config.yaml -n 10
 
 Example configs:
-    - config/experiments/yelp_philadelphia/sniprec/model-ask.gpt-4o-mini.v2.test.yaml
-    - config/experiments/amazon_books/sniprec/model-ask.gpt-4o-mini.v3.test.yaml
+    - config/experiments/yelp_philadelphia/sniprec/gpt-4o-mini.yaml
+    - config/experiments/amazon_books/sniprec/gpt-4o-mini.yaml
 """
 
 from os import makedirs

@@ -1,0 +1,8 @@
+# Document-level baseline on Yelp Philadelphia (Llama 3.3 70B, top 100 documents)
+path_seeds: data/yelp_philadelphia/split/eval.anonymized.gpt-4o-mini.jsonl
+label: yelp_philadelphia/baseline/doc.llama-v3p3-70b
+num_turns: 5
+first_question: "Hello, what category of restaurant are you looking for?"
+path_config:
+  user_simulator: config/user_simulator/yelp_philadelphia/gpt-4o-mini.yaml
+  recommender: config/recommender/yelp_philadelphia/baseline/doc.llama-v3p3-70b.yaml

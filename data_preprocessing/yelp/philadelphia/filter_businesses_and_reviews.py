@@ -119,13 +119,13 @@ if __name__ == "__main__":
     parser.add_argument(
         "--review-out",
         dest="path_review_out",
-        default="data/yelp_philadelphia/reviews.filtered-v1.jsonl.gz",
+        default="data/yelp_philadelphia/reviews.filtered.jsonl.gz",
         help="Output file for reviews (.jsonl.gz)",
     )
     parser.add_argument(
         "--item-out",
         dest="path_item_out",
-        default="data/yelp_philadelphia/items.filtered-v1.jsonl.gz",
+        default="data/yelp_philadelphia/items.filtered.jsonl.gz",
         help="Output file for businesses (.jsonl.gz)",
     )
     args = parser.parse_args()

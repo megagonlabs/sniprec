@@ -18,9 +18,10 @@ This directory contains YAML configuration files for user simulators used in the
 ### Example
 
 <details>
-  <summary>`config/user_simulator/yelp_philadelphia/gpt-4o-mini.v1.yaml` (Click to expand)</summary>
+  <summary>`config/user_simulator/yelp_philadelphia/gpt-4o-mini.yaml` (Click to expand)</summary>
 
 ```yaml
+# User simulator for Yelp Philadelphia (GPT-4o mini)
 llm:
   type: openai
   model_name: gpt-4o-mini-2024-07-18
@@ -66,7 +67,7 @@ llm:
     - Focus on answering the Recommender's questions. Do not proactively ask questions such as, "What kinds of restaurants are there?" or "Can you tell me about different cuisines in the area?"
 item_info:
   use_attributes: true
-  path_summary: data/yelp_philadelphia/gpt-4o-mini.summaries.5revs-5sents.v1.anonymized.gpt-4o-mini.jsonl
+  path_summary: data/yelp_philadelphia/gpt-4o-mini.summaries.5revs-5sents.anonymized.gpt-4o-mini.jsonl
   include_negative_summary: false
 ```
 </details>

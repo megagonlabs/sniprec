@@ -26,7 +26,7 @@ parser.add_argument(
     "--reviews",
     dest="path_reviews",
     type=str,
-    default="data/amazon_books/reviews.filtered-v1.jsonl.gz",
+    default="data/amazon_books/reviews.filtered.jsonl.gz",
     help="Review data file (.jsonl.gz)",
 )
 parser.add_argument(

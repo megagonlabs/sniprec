@@ -1,0 +1,44 @@
+# Snippet-level baseline (Llama 3.3 70B, top 100 snippets)
+llm:
+  type: fireworks
+  model_name: accounts/fireworks/models/llama-v3p3-70b-instruct
+  params:
+    temperature: 0
+    max_tokens: 1024
+  system_message: "You are a Recommender chatting with a Seeker to provide restaurant recommendation. Your task is to ask questions for understanding the Seeker's preference."
+  prompt: |-
+    # Role-Play Task: Recommender
+    You will play the role of a Recommender helping a Seeker find a restaurant that suits the Seeker's preferences.
+
+    Based on the conversation log provided below, identify the most relevant aspect of the Seeker's preferences that will help refine the search for a suitable restaurant. Your question should focus only on one topic. Do not ask about multiple topics at once.
+
+    **Dialogue Context:**
+    {context}
+    Recommender:
+
+    Now, generate a response in the role of the Recommender.
+
+    **Response Guidelines:**
+
+    - Your response should be concise, typically one sentence. Avoid asking multiple questions at once.
+    - Do not ask for a restaurant name or any personal or street names.
+
+    Respond directly and concisely to the scenario without repeating the instructions or adding unrelated details. Use question types that give the human user more flexibility, allowing for creative and open-ended answers while staying relevant to the context.
+encoder:
+  type: sentence-transformer
+  model_name: BAAI/bge-base-en-v1.5
+index:
+  type: faiss
+  target: snippet
+  top_k: 100
+  path_index: data/yelp_philadelphia/split/snippets.gpt-4o-mini.faiss
+  path_ids: data/yelp_philadelphia/split/snippets.gpt-4o-mini.snippet_ids.pkl
+  path_id2iids: data/yelp_philadelphia/split/snippets.gpt-4o-mini.sid2iids.pkl
+  path_iid2ids: data/yelp_philadelphia/split/snippets.gpt-4o-mini.iid2sids.pkl
+  path_id2rids: data/yelp_philadelphia/split/snippets.gpt-4o-mini.sid2rids.pkl
+  path_rid2ids: data/yelp_philadelphia/split/snippets.gpt-4o-mini.rid2sids.pkl
+  path_snippets: data/yelp_philadelphia/split/snippets.gpt-4o-mini.jsonl.gz
+  path_reviews: data/yelp_philadelphia/split/reviews.parquet
+scorer:
+  type: RRF  # reciprocal rank fusion
+  k: 60

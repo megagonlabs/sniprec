@@ -90,7 +90,7 @@ if __name__ == "__main__":
         "--input",
         dest="path_input",
         type=Path,
-        default="data/yelp_philadelphia/split-v1/sentences-v1.jsonl.gz",
+        default="data/yelp_philadelphia/split/sentences.jsonl.gz",
         help="Path to the input jsonl.gz file containing sentences",
     )
     parser.add_argument(
@@ -107,7 +107,7 @@ if __name__ == "__main__":
         "--output",
         dest="path_output",
         type=Path,
-        default="data/yelp_philadelphia/split-v1/sentences-v1.faiss",
+        default="data/yelp_philadelphia/split/sentences.faiss",
         help="Path to the output FAISS index file",
     )
     args = parser.parse_args()

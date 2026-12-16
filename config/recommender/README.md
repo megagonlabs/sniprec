@@ -4,7 +4,6 @@ This directory contains YAML configuration files for recommender system setups u
 
 ## Configuration Fields (SnipRec)
 
-- `type`: Recommender system type (e.g., "model_ask")
 - `llm`: LLM configuration for the recommender
   - `type`: LLM provider ("openai" or "fireworks")
   - `model_name`: Specific model version (e.g., gpt-4o-mini-2024-07-18)
@@ -42,15 +41,10 @@ This directory contains YAML configuration files for recommender system setups u
 ### Example (SnipRec)
 
 <details>
-  <summary>`config/recommender/yelp_philadelphia/sniprec/model-ask.gpt-4o-mini.v2.yaml` (Click to expand)</summary>
+  <summary>`config/recommender/yelp_philadelphia/sniprec/gpt-4o-mini.yaml` (Click to expand)</summary>
 
 ```yaml
-# Question: rephrased to narrow down the search space
-# Parser: improved (v1)
-# Expander: opposite, support, paraphrase
-# Retrieval: Top 500, weighted by RRF
-# Validator: Reranking, min entailment 0.2
-type: model_ask
+# SnipRec with query expansion (GPT-4o mini, top 500 snippets)
 llm:
   type: openai
   model_name: gpt-4o-mini-2024-07-18
@@ -111,6 +105,7 @@ query_parser:
         Intent(prop="the place has outdoor seating", sentiment="preference"),
         Intent(prop="the place is too formal", sentiment="dislike")
     ]
+    ```
 
     **Example 2:**
 
@@ -238,14 +233,14 @@ index:
   type: faiss
   target: snippet
   top_k: 500
-  path_index: data/yelp_philadelphia/split-v1/snippets.gpt-4o-mini.v1.faiss
-  path_ids: data/yelp_philadelphia/split-v1/snippets.gpt-4o-mini.v1.snippet_ids.pkl
-  path_id2iids: data/yelp_philadelphia/split-v1/snippets.gpt-4o-mini.v1.sid2iids.pkl
-  path_iid2ids: data/yelp_philadelphia/split-v1/snippets.gpt-4o-mini.v1.iid2sids.pkl
-  path_id2rids: data/yelp_philadelphia/split-v1/snippets.gpt-4o-mini.v1.sid2rids.pkl
-  path_rid2ids: data/yelp_philadelphia/split-v1/snippets.gpt-4o-mini.v1.rid2sids.pkl
-  path_snippets: data/yelp_philadelphia/split-v1/snippets.gpt-4o-mini.v1.jsonl.gz
-  path_reviews: data/yelp_philadelphia/split-v1/reviews.parquet
+  path_index: data/yelp_philadelphia/split/snippets.gpt-4o-mini.faiss
+  path_ids: data/yelp_philadelphia/split/snippets.gpt-4o-mini.snippet_ids.pkl
+  path_id2iids: data/yelp_philadelphia/split/snippets.gpt-4o-mini.sid2iids.pkl
+  path_iid2ids: data/yelp_philadelphia/split/snippets.gpt-4o-mini.iid2sids.pkl
+  path_id2rids: data/yelp_philadelphia/split/snippets.gpt-4o-mini.sid2rids.pkl
+  path_rid2ids: data/yelp_philadelphia/split/snippets.gpt-4o-mini.rid2sids.pkl
+  path_snippets: data/yelp_philadelphia/split/snippets.gpt-4o-mini.jsonl.gz
+  path_reviews: data/yelp_philadelphia/split/reviews.parquet
 validator:
   type: huggingface-nli
   mode: reranking
@@ -268,9 +263,10 @@ For document-based baseline, LlamaIndex is used for retrieval. See the example b
 ### Example (Document-Based Baseline)
 
 <details>
-    <summary>`config/recommender/yelp_philadelphia/baseline/doc.gpt-4o-mini.v1.yaml` (Click to expand)</summary>
+    <summary>`config/recommender/yelp_philadelphia/baseline/doc.gpt-4o-mini.yaml` (Click to expand)</summary>
 
 ```yaml
+# Document-level baseline (GPT-4o mini, top 100 documents)
 llm:
   type: openai
   model_name: gpt-4o-mini-2024-07-18
@@ -301,10 +297,10 @@ index:
   type: llama-index
   target: document
   hf_text_encoder_model_name: BAAI/bge-base-en-v1.5
-  path_index: data/yelp_philadelphia/split-v1/llama-index/doc.item-v1.gpt-4o-mini.bge-base
-  path_id2iids: data/yelp_philadelphia/split-v1/reviews.item-v1.gpt-4o-mini.rid2iid.pkl
-  path_iid2id: data/yelp_philadelphia/split-v1/reviews.item-v1.gpt-4o-mini.iid2rid.pkl
-  path_reviews: data/yelp_philadelphia/split-v1/reviews.item-v1.gpt-4o-mini.parquet
+  path_index: data/yelp_philadelphia/split/llama-index/doc.item.gpt-4o-mini.bge-base
+  path_id2iids: data/yelp_philadelphia/split/reviews.item.gpt-4o-mini.rid2iid.pkl
+  path_iid2id: data/yelp_philadelphia/split/reviews.item.gpt-4o-mini.iid2rid.pkl
+  path_reviews: data/yelp_philadelphia/split/reviews.item.gpt-4o-mini.parquet
   top_k: 100
 scorer:
   type: RRF  # reciprocal rank fusion

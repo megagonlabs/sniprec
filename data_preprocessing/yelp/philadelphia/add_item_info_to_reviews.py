@@ -109,14 +109,14 @@ if __name__ == "__main__":
         "--review",
         dest="path_review",
         type=Path,
-        default="data/yelp_philadelphia/split-v1/reviews.parquet",
+        default="data/yelp_philadelphia/split/reviews.parquet",
         help="Path to the Yelp Philadelphia reviews file (.parquet)",
     )
     parser.add_argument(
         "--items",
         dest="path_items",
         type=Path,
-        default="data/yelp_philadelphia/items.filtered-v1.jsonl.gz",
+        default="data/yelp_philadelphia/items.filtered.jsonl.gz",
         help="Path to the Yelp Philadelphia items file (.jsonl.gz)",
     )
     parser.add_argument(
@@ -132,7 +132,7 @@ if __name__ == "__main__":
         "--category",
         dest="path_category",
         type=Path,
-        default="data/yelp_philadelphia/items.filtered-v1.categories-v1.gpt-4o-mini.json",
+        default="data/yelp_philadelphia/items.filtered.categories.gpt-4o-mini.json",
         help="Path to the Yelp Philadelphia categories file (.json)",
     )
     parser.add_argument(
@@ -140,7 +140,7 @@ if __name__ == "__main__":
         "--attribute",
         dest="path_attribute",
         type=Path,
-        default="data/yelp_philadelphia/items.filtered-v1.attributes-v1.gpt-4o-mini.json",
+        default="data/yelp_philadelphia/items.filtered.attributes.gpt-4o-mini.json",
         help="Path to the Yelp Philadelphia attributes file (.json)",
     )
     args = parser.parse_args()

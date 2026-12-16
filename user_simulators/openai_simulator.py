@@ -398,8 +398,8 @@ if __name__ == "__main__":
 
     # Load and merge review and item data for Yelp Philadelphia dataset
     # Note: Merging on "item_id" as reviews and items contain "item_id"
-    reviews = pd.read_parquet("data/yelp_philadelphia/reviews.filtered-v1.parquet")
-    items = pd.read_parquet("data/yelp_philadelphia/items.filtered-v1.parquet")
+    reviews = pd.read_parquet("data/yelp_philadelphia/reviews.filtered.parquet")
+    items = pd.read_parquet("data/yelp_philadelphia/items.filtered.parquet")
     review_data = pd.merge(
         reviews,
         items,
@@ -445,7 +445,7 @@ if __name__ == "__main__":
         },
         "item_info": {
             "use_attributes": True,  # Enable attributes in item info
-            "path_summary": "data/yelp_philadelphia/gpt-4o-mini.summaries.5revs-5sents.v1.anonymized.gpt-4o-mini.jsonl",
+            "path_summary": "data/yelp_philadelphia/gpt-4o-mini.summaries.5revs-5sents.anonymized.gpt-4o-mini.jsonl",
             "include_negative_summary": False,  # Disable negative summaries
         }
     }

@@ -145,7 +145,7 @@ if __name__ == "__main__":
         "--snippets",
         dest="path_snippets",
         type=Path,
-        default="data/amazon_books/snippets.gpt-4o-mini.v1.jsonl.gz",
+        default="data/amazon_books/snippets.gpt-4o-mini.jsonl.gz",
         help="Path to the Amazon snippets file (.jsonl.gz)",
     )
     parser.add_argument(
@@ -153,14 +153,14 @@ if __name__ == "__main__":
         "--reviews",
         dest="path_reviews",
         type=Path,
-        default="data/amazon_books/split-v1/reviews.parquet",
+        default="data/amazon_books/split/reviews.parquet",
         help="Path to the Amazon review data (.parquet) Index is review_id",
     )
     parser.add_argument(
         "--items",
         dest="path_items",
         type=Path,
-        default="data/amazon_books/items.filtered-v1.jsonl.gz",
+        default="data/amazon_books/items.filtered.jsonl.gz",
         help="Path to the Amazon items file (.jsonl.gz)",
     )
     parser.add_argument(
@@ -168,7 +168,7 @@ if __name__ == "__main__":
         "--output",
         dest="path_output",
         type=Path,
-        default="data/amazon_books/split-v1/snippets.gpt-4o-mini.v1.jsonl.gz",
+        default="data/amazon_books/split/snippets.gpt-4o-mini.jsonl.gz",
         help="Path to the output file (.jsonl.gz)",
     )
     parser.add_argument(
@@ -176,7 +176,7 @@ if __name__ == "__main__":
         "--categories",
         dest="path_categories",
         type=Path,
-        default="data/amazon_books/items.filtered-v1.categories-v1.gpt-4o-mini.json",
+        default="data/amazon_books/items.filtered.categories.gpt-4o-mini.json",
         help="Path to the Amazon categories file (.json.gz)",
     )
     args = parser.parse_args()

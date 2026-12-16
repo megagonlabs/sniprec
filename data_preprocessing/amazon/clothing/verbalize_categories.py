@@ -150,7 +150,7 @@ if __name__ == "__main__":
         "-i",
         "--item",
         dest="path_item",
-        default="data/amazon_sports-and-outdoors/items.filtered-v1.jsonl.gz",
+        default="data/amazon_sports-and-outdoors/items.filtered.jsonl.gz",
         help="Path to the item file (.json.gz)",
     )
     parser.add_argument(
@@ -158,7 +158,7 @@ if __name__ == "__main__":
         "--output",
         dest="path_output",
         type=str,
-        default="data/amazon_sports-and-outdoors/items.filtered-v1.categories-v1.json",
+        default="data/amazon_sports-and-outdoors/items.filtered.categories.json",
         help="Output file for verbalized Amazon categories",
     )
     parser.add_argument(

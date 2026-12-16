@@ -324,14 +324,14 @@ if __name__ == "__main__":
         "-r",
         "--review",
         dest="path_review",
-        default="data/amazon_books/reviews.filtered-v1.parquet",
+        default="data/amazon_books/reviews.filtered.parquet",
         help="Path to the good review file (.parquet)",
     )
     parser.add_argument(
         "-i",
         "--item",
         dest="path_item",
-        default="data/amazon_books/items.filtered-v1.jsonl.gz",
+        default="data/amazon_books/items.filtered.jsonl.gz",
         help="Path to the good item file",
     )
     parser.add_argument(
@@ -346,13 +346,13 @@ if __name__ == "__main__":
         "-o",
         "--output",
         dest="path_output",
-        default="data/amazon_books/split-v1",
+        default="data/amazon_books/split",
         help="Output file",
     )
     parser.add_argument(
         "--review-category",
         dest="path_review_category",
-        default="data/yelp_philadelphia/reviews.filtered-v1.u1r10-99.category.gpt-4p1-mini.v1.jsonl",
+        default="data/yelp_philadelphia/reviews.filtered.u1r10-99.category.gpt-4p1-mini.jsonl",
         help="Path to the review category file",
     )
     args = parser.parse_args()

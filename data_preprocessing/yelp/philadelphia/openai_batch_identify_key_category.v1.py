@@ -26,7 +26,7 @@ parser.add_argument(
     "--reviews",
     dest="path_reviews",
     type=str,
-    default="data/yelp_philadelphia/reviews.filtered-v1.u1r10-99.parquet",
+    default="data/yelp_philadelphia/reviews.filtered.u1r10-99.parquet",
     help="Review data file (.jsonl.gz)",
 )
 
@@ -35,7 +35,7 @@ parser.add_argument(
     "--items",
     dest="path_items",
     type=str,
-    default="data/yelp_philadelphia/items.filtered-v1.jsonl.gz",
+    default="data/yelp_philadelphia/items.filtered.jsonl.gz",
     help="Item data file (.jsonl.gz)",
 )
 parser.add_argument(

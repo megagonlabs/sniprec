@@ -25,7 +25,7 @@ parser.add_argument(
     dest="path_output",
     type=str,
     required=True,
-    default="data/amazon_books/review_summaries/gpt4o-mini.summaries.5revs-5sents.v1.jsonl",
+    default="data/amazon_books/review_summaries/gpt4o-mini.summaries.5revs-5sents.jsonl",
     help="Output file",
 )
 args = parser.parse_args()

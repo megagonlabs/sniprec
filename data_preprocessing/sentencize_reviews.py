@@ -92,7 +92,7 @@ if __name__ == "__main__":
         "-r",
         "--reviews",
         dest="path_reviews",
-        default="data/yelp_philadelphia/split-v1/reviews.parquet",
+        default="data/yelp_philadelphia/split/reviews.parquet",
         type=Path,
         help="Path to the reviews file",
     )
@@ -100,7 +100,7 @@ if __name__ == "__main__":
         "-o",
         "--output",
         dest="path_output",
-        default="data/yelp_philadelphia/split-v1/sentences-v1.jsonl.gz",
+        default="data/yelp_philadelphia/split/sentences.jsonl.gz",
         type=Path,
         help="Path to the output file (jsonl.gz)",
     )
