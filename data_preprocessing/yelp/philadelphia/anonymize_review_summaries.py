@@ -190,7 +190,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--items",
         dest="path_items",
-        default="data/yelp_philadelphia/items.filtered-v1.jsonl.gz",
+        default="data/yelp_philadelphia/items.filtered.jsonl.gz",
         help="Path to the Yelp Philadelphia items file (.jsonl.gz)",
     )
     parser.add_argument("--seed", type=int, default=0, help="Random seed")

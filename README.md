@@ -86,12 +86,12 @@ Experiments are configured by YAML files:
 
 **SnipRec:**
 ```bash
-CUDA_VISIBLE_DEVICES=0 python scripts/run_experiments.py config/experiments/yelp_philadelphia/sniprec/model-ask.gpt-4o-mini.v2.test.yaml --use-gpu
+CUDA_VISIBLE_DEVICES=0 python scripts/run_experiments.py config/experiments/yelp_philadelphia/sniprec/gpt-4o-mini.yaml --use-gpu
 ```
 
 **Baselines:**
 ```bash
-python scripts/run_baseline_experiments.py config/experiments/yelp_philadelphia/baseline/doc.gpt-4o-mini.v1.yaml
+python scripts/run_baseline_experiments.py config/experiments/yelp_philadelphia/baseline/doc.gpt-4o-mini.yaml
 ```
 
 **Parallel execution:**
@@ -103,7 +103,7 @@ CUDA_VISIBLE_DEVICES=0,1,2 python scripts/run_experiments.py config.yaml -j 3 --
 python scripts/run_baseline_experiments.py config.yaml -j 3
 ```
 
-**Detailed instructions**: See [docs/experiments.md](docs/experiments.md). It also lists the configuration of each result in the paper.
+**Detailed instructions**: See [docs/experiments.md](docs/experiments.md).
 
 
 ## Citation

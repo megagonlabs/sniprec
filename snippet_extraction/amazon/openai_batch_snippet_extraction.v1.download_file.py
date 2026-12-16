@@ -34,7 +34,7 @@ parser.add_argument(
     "--reviews",
     dest="path_reviews",
     type=Path,
-    default="data/amazon_books/reviews.filtered-v1.parquet",
+    default="data/amazon_books/reviews.filtered.parquet",
     help="Path to the original review data",
 )
 parser.add_argument(
@@ -42,7 +42,7 @@ parser.add_argument(
     "--output",
     dest="path_output",
     type=Path,
-    default="data/amazon_books/snippets.v1.jsonl.gz",
+    default="data/amazon_books/snippets.jsonl.gz",
     help="Path to the output file",
 )
 parser.add_argument("--num-workers", type=int, default=10, help="Number of workers")

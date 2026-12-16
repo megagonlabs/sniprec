@@ -36,7 +36,7 @@ if __name__ == "__main__":
         "--reviews",
         dest="path_reviews",
         type=str,
-        default="data/yelp_philadelphia/reviews.filtered-v1.parquet",
+        default="data/yelp_philadelphia/reviews.filtered.parquet",
         help="Path to the reviews data",
     )
     parser.add_argument(

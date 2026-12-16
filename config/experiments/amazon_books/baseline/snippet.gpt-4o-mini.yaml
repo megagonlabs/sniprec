@@ -1,0 +1,8 @@
+# Snippet-level baseline on Amazon Books (GPT-4o mini, top 1000 snippets)
+path_seeds: data/amazon_books/split/eval.anonymized.gpt-4o-mini.jsonl
+label: amazon_books/baseline/snippet.gpt-4o-mini
+num_turns: 5
+first_question: "Hello, what category of book are you looking for?"
+path_config:
+  user_simulator: config/user_simulator/amazon_books/gpt-4o-mini.yaml
+  recommender: config/recommender/amazon_books/baseline/snippet.gpt-4o-mini.yaml

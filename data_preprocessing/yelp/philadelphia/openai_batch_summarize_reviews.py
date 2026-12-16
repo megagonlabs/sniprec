@@ -27,14 +27,14 @@ parser.add_argument(
     "--reviews",
     dest="path_reviews",
     type=str,
-    default="reviews.filtered-v1.jsonl.gz",
+    default="reviews.filtered.jsonl.gz",
     help="Review data file (.jsonl.gz)",
 )
 parser.add_argument(
     "--items",
     dest="path_items",
     type=str,
-    default="items.filtered-v1.jsonl.gz",
+    default="items.filtered.jsonl.gz",
     help="Item data file (.jsonl.gz)",
 )
 parser.add_argument(

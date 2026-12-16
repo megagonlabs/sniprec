@@ -109,14 +109,14 @@ if __name__ == "__main__":
         "--review",
         dest="path_review",
         type=Path,
-        default="data/amazon_books/split-v1/reviews.parquet",
+        default="data/amazon_books/split/reviews.parquet",
         help="Path to the Amazon reviews file (.parquet)",
     )
     parser.add_argument(
         "--items",
         dest="path_items",
         type=Path,
-        default="data/amazon_books/items.filtered-v1.jsonl.gz",
+        default="data/amazon_books/items.filtered.jsonl.gz",
         help="Path to the Amazon items file (.jsonl.gz)",
     )
     parser.add_argument(
@@ -132,7 +132,7 @@ if __name__ == "__main__":
         "--category",
         dest="path_category",
         type=Path,
-        default="data/amazon_books/items.filtered-v1.categories-v1.json",
+        default="data/amazon_books/items.filtered.categories.json",
         help="Path to the Amazon categories file (.json)",
     )
     args = parser.parse_args()

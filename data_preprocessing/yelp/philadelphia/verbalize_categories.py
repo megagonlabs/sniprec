@@ -152,7 +152,7 @@ if __name__ == "__main__":
         "-i",
         "--item",
         dest="path_item",
-        default="data/yelp_philadelphia/items.filtered-v1.jsonl.gz",
+        default="data/yelp_philadelphia/items.filtered.jsonl.gz",
         help="Path to the item file (.json.gz)",
     )
     parser.add_argument(
@@ -160,7 +160,7 @@ if __name__ == "__main__":
         "--output",
         dest="path_output",
         type=str,
-        default="data/yelp_philadelphia/items.filtered-v1.categories-v1.json",
+        default="data/yelp_philadelphia/items.filtered.categories.json",
         help="Output file for verbalized Yelp categories",
     )
     parser.add_argument(

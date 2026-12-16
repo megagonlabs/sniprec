@@ -25,7 +25,7 @@ parser.add_argument(
     dest="path_output",
     type=str,
     required=True,
-    default="data/yelp_philadelphia/review_summaries/gpt-4o-mini.summaries.5revs-5sents.v1.jsonl",
+    default="data/yelp_philadelphia/review_summaries/gpt-4o-mini.summaries.5revs-5sents.jsonl",
     help="Output file",
 )
 args = parser.parse_args()

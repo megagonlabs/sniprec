@@ -82,7 +82,7 @@ print(f"Filtered out {n0 - len(review_ids)} duplicate reviews")
 ## Reviews
 iid2rids_new = defaultdict(list)
 rid2iid = {}
-path_output_reviews = path.join(args.dir_output, "reviews.filtered-v1.jsonl.gz")
+path_output_reviews = path.join(args.dir_output, "reviews.filtered.jsonl.gz")
 print(f"Writing {len(review_ids)} reviews to {path_output_reviews}")
 with gzip.open(path_output_reviews, "wt") as f:
     for review_id in tqdm(review_ids, desc="Writing reviews"):
@@ -95,17 +95,17 @@ with gzip.open(path_output_reviews, "wt") as f:
         iid2rids_new[review["parent_asin"]].append(review["id"])
         rid2iid[review["id"]] = review["parent_asin"]
 
-path_iid2rids = path.join(args.dir_output, "iid2rids.v1.pkl")
+path_iid2rids = path.join(args.dir_output, "iid2rids.pkl")
 print(f"Writing iid2rids to {path_iid2rids}")
 with open(path_iid2rids, "wb") as f:
     pickle.dump(iid2rids_new, f)
-path_rid2iid = path.join(args.dir_output, "rid2iid.v1.pkl")
+path_rid2iid = path.join(args.dir_output, "rid2iid.pkl")
 print(f"Writing rid2iid to {path_rid2iid}")
 with open(path_rid2iid, "wb") as f:
     pickle.dump(rid2iid, f)
 
 ## Items
-path_output_items = path.join(args.dir_output, "items.filtered-v1.jsonl.gz")
+path_output_items = path.join(args.dir_output, "items.filtered.jsonl.gz")
 print(f"Writing {len(iids)} items to {path_output_items}")
 with gzip.open(path_output_items, "wt") as f:
     for iid in tqdm(sorted(iids), desc="Writing items"):

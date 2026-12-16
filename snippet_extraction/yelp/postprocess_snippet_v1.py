@@ -206,7 +206,7 @@ if __name__ == "__main__":
         "--snippets",
         dest="path_snippets",
         type=Path,
-        default="data/yelp_philadelphia/snippets.gpt-4o-mini.v1.jsonl.gz",
+        default="data/yelp_philadelphia/snippets.gpt-4o-mini.jsonl.gz",
         help="Path to the Yelp snippets file (.jsonl.gz)",
     )
     parser.add_argument(
@@ -214,14 +214,14 @@ if __name__ == "__main__":
         "--reviews",
         dest="path_reviews",
         type=Path,
-        default="data/yelp_philadelphia/split-v1/reviews.parquet",
+        default="data/yelp_philadelphia/split/reviews.parquet",
         help="Path to the Yelp review data (.parquet) Index is review_id",
     )
     parser.add_argument(
         "--items",
         dest="path_items",
         type=Path,
-        default="data/yelp_philadelphia/items.filtered-v1.jsonl.gz",
+        default="data/yelp_philadelphia/items.filtered.jsonl.gz",
         help="Path to the Yelp items file (.jsonl.gz)",
     )
     parser.add_argument(
@@ -229,7 +229,7 @@ if __name__ == "__main__":
         "--output",
         dest="path_output",
         type=Path,
-        default="data/yelp_philadelphia/split-v1/snippets.gpt-4o-mini.v1.jsonl.gz",
+        default="data/yelp_philadelphia/split/snippets.gpt-4o-mini.jsonl.gz",
         help="Path to the output file (.jsonl.gz)",
     )
     parser.add_argument(
@@ -237,7 +237,7 @@ if __name__ == "__main__":
         "--categories",
         dest="path_categories",
         type=Path,
-        default="data/yelp_philadelphia/items.filtered-v1.categories-v1.gpt-4o-mini.json",
+        default="data/yelp_philadelphia/items.filtered.categories.gpt-4o-mini.json",
         help="Path to the Yelp categories file (.json)",
     )
     parser.add_argument(
@@ -245,7 +245,7 @@ if __name__ == "__main__":
         "--attributes",
         dest="path_attributes",
         type=Path,
-        default="data/yelp_philadelphia/items.filtered-v1.attributes-v1.gpt-4o-mini.json",
+        default="data/yelp_philadelphia/items.filtered.attributes.gpt-4o-mini.json",
         help="Path to the Yelp attributes file (.json)",
     )
     args = parser.parse_args()

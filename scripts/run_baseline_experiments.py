@@ -13,9 +13,9 @@ Usage:
     uv run python run_baseline_experiments.py config/experiments/path/to/config.yaml -j 3
 
 Example configs:
-    - Document-based: config/experiments/yelp_philadelphia/baseline/doc.gpt-4o-mini.v1.yaml
-    - Sentence-based: config/experiments/yelp_philadelphia/baseline/sent.gpt-4o-mini.v1.yaml
-    - Snippet-based: config/experiments/yelp_philadelphia/baseline/snippet.gpt-4o-mini.v1.yaml
+    - Document-based: config/experiments/yelp_philadelphia/baseline/doc.gpt-4o-mini.yaml
+    - Sentence-based: config/experiments/yelp_philadelphia/baseline/sent.gpt-4o-mini.yaml
+    - Snippet-based: config/experiments/yelp_philadelphia/baseline/snippet.gpt-4o-mini.yaml
 """
 
 from os import makedirs
@@ -421,13 +421,13 @@ def main(args) -> None:
 EPILOG = """
 Examples:
     # Run document-based baseline with single process
-    python run_baseline_experiments.py config/experiments/yelp_philadelphia/baseline/doc.gpt-4o-mini.v1.yaml
+    python run_baseline_experiments.py config/experiments/yelp_philadelphia/baseline/doc.gpt-4o-mini.yaml
 
     # Run sentence-based baseline with 4 parallel processes
-    python run_baseline_experiments.py config/experiments/yelp_philadelphia/baseline/sent.gpt-4o-mini.v1.yaml -j 4
+    python run_baseline_experiments.py config/experiments/yelp_philadelphia/baseline/sent.gpt-4o-mini.yaml -j 4
 
     # Run snippet-based baseline with limited seeds for testing
-    python run_baseline_experiments.py config/experiments/yelp_philadelphia/baseline/snippet.gpt-4o-mini.v1.yaml -n 10
+    python run_baseline_experiments.py config/experiments/yelp_philadelphia/baseline/snippet.gpt-4o-mini.yaml -n 10
 """
 if __name__ == "__main__":
     # Set up command line argument parsing

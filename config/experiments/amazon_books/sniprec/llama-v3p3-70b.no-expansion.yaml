@@ -1,0 +1,8 @@
+# SnipRec without query expansion on Amazon Books (Llama 3.3 70B, top 1000 snippets)
+path_seeds: data/amazon_books/split/eval.anonymized.gpt-4o-mini.jsonl
+label: amazon_books/sniprec/llama-v3p3-70b.no-expansion
+num_turns: 5
+first_question: "Hello, what category of book are you looking for?"
+path_config:
+  user_simulator: config/user_simulator/amazon_books/gpt-4o-mini.yaml
+  recommender: config/recommender/amazon_books/sniprec/llama-v3p3-70b.no-expansion.yaml

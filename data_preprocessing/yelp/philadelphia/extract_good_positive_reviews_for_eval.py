@@ -53,7 +53,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "-r", "--reviews", dest="path_reviews",
         type=str,
-        default="data/yelp_philadelphia/reviews.filtered-v1.parquet",
+        default="data/yelp_philadelphia/reviews.filtered.parquet",
         help="Path to the review dataset",
     )
     parser.add_argument(
@@ -77,7 +77,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "-o", "--output", dest="path_output",
         type=str,
-        default="data/yelp_philadelphia/reviews.filtered-v1.u1r10-99.parquet",
+        default="data/yelp_philadelphia/reviews.filtered.u1r10-99.parquet",
         help="Path to save the good reviews",
     )
     args = parser.parse_args()

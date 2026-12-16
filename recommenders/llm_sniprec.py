@@ -12,7 +12,7 @@ The system combines multiple components:
 6. Response generation: Creates questions to refine user preferences
 
 Usage:
-    config = yaml.safe_load(open("config/recommender/sniprec/config.yaml"))
+    config = yaml.safe_load(open("config/recommender/yelp_philadelphia/sniprec/gpt-4o-mini.yaml"))
     recommender = LLMSnipRec(config)
     recommender.start_new_session()
     response = recommender.respond(conversation_messages)
@@ -738,7 +738,6 @@ class LLMSnipRec:
 
     Attributes:
         config: Configuration dictionary containing all component settings
-        type: Recommender type (e.g., 'model_ask')
         openai_model_name: Name of LLM for response generation
         system_message: System prompt for response generation
         response_prompt: User prompt template for responses
@@ -764,7 +763,6 @@ class LLMSnipRec:
                     components (LLM, parser, expander, encoder, index, validator, scorer)
         """
         self.config = config
-        self.type = config.get("type", "model_ask")  # Response generation type
 
         # Set up OpenAI API client for response generation
         assert "llm" in config
@@ -918,10 +916,7 @@ class LLMSnipRec:
                 }
             # Generate a question to extract more information
             start_time = time.time()
-            if self.type == "model_ask":
-                response = self.ask_by_model(messages)
-            else:
-                raise ValueError(f"Unsupported type: {self.type}")
+            response = self.ask_by_model(messages)
             running_times["responder"] = response["running_times"]["total"]
             running_times["responder/api"] = response["running_times"]["api"]
 
@@ -1074,10 +1069,7 @@ class LLMSnipRec:
 
         # Generate a response (question)
         start_time = time.time()
-        if self.type == "model_ask":
-            response = self.ask_by_model(messages)
-        else:
-            raise ValueError(f"Unsupported type: {self.type}")
+        response = self.ask_by_model(messages)
         running_times["responder"] = response["running_times"]["total"]
         running_times["responder/api"] = response["running_times"]["api"]
 
