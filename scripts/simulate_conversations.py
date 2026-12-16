@@ -340,10 +340,10 @@ Examples:
     python scripts/simulate_conversations.py config/experiments/yelp_philadelphia/baseline/doc.gpt-4o-mini.v1.yaml -o output/yelp_philadelphia/conv.gpt-4o-mini.gpt-4o-mini.v1.json
 
     # Generate conversations with 10 parallel processes
-    python scripts/simulate_conversations.py config/experiments/amazon_books/baseline/doc.gpt-4o-mini.v1.yaml -o output/amazon_books/conv.gpt-4o-mini.gpt-4o-mini.v1.json -j 10
+    python scripts/simulate_conversations.py config/experiments/amazon_books/baseline/doc.gpt-4o-mini.v1.test.yaml -o output/test/amazon_books/conv.gpt-4o-mini.gpt-4o-mini.v1.json -j 10
 
     # Test with limited seeds for debugging
-    python scripts/simulate_conversations.py config/experiments/amazon_clothing/baseline/doc.gpt-4o-mini.v1.yaml -o output/test/conv.json -n 10
+    python scripts/simulate_conversations.py config/experiments/amazon_clothing/baseline/doc.gpt-4o-mini.v1.test.yaml -o output/test/conv.json -n 10
 
 Output Format:
     - JSON file with structured conversation data

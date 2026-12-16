@@ -42,9 +42,14 @@ This directory contains YAML configuration files for recommender system setups u
 ### Example (SnipRec)
 
 <details>
-  <summary>`config/recommender/yelp_philadelphia/sniprec/model-ask.gpt-4o-mini.v1.yaml` (Click to expand)</summary>
+  <summary>`config/recommender/yelp_philadelphia/sniprec/model-ask.gpt-4o-mini.v2.yaml` (Click to expand)</summary>
 
 ```yaml
+# Question: rephrased to narrow down the search space
+# Parser: improved (v1)
+# Expander: opposite, support, paraphrase
+# Retrieval: Top 500, weighted by RRF
+# Validator: Reranking, min entailment 0.2
 type: model_ask
 llm:
   type: openai
@@ -232,7 +237,7 @@ encoder:
 index:
   type: faiss
   target: snippet
-  top_k: 100
+  top_k: 500
   path_index: data/yelp_philadelphia/split-v1/snippets.gpt-4o-mini.v1.faiss
   path_ids: data/yelp_philadelphia/split-v1/snippets.gpt-4o-mini.v1.snippet_ids.pkl
   path_id2iids: data/yelp_philadelphia/split-v1/snippets.gpt-4o-mini.v1.sid2iids.pkl

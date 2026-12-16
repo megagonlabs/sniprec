@@ -1,0 +1,11 @@
+# Dataset: Amazon Clothing
+# Llama-index for reviews
+# Top-k: 100
+# Scoring: RRF
+path_seeds: data/amazon_clothing/split-v1/eval.anonymized.gpt-4o-mini.jsonl
+label: test/amazon_clothing/baseline/doc.llama-v3p3-70b.v1
+num_turns: 5
+first_question: "Hello, which category of clothing are you looking for?"
+path_config:
+  user_simulator: config/user_simulator/amazon_clothing/gpt-4o-mini.v1.yaml
+  recommender: config/recommender/amazon_clothing/baseline/doc.llama-v3p3-70b.v1.yaml

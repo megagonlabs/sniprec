@@ -138,7 +138,7 @@ Filters for food-related review categories to ensure evaluation focuses on culin
 mkdir -p data/yelp_philadelphia/split-v1
 
 # Filter for useful positive reviews from users with 10-99 reviews
-python data_preprocessing/yelp/extract_good_positive_reviews_for_eval.py -r data/yelp_philadelphia/reviews.filtered-v1.parquet -o data/yelp_philadelphia/reviews.filtered-v1.u1r10-99.parquet
+python data_preprocessing/yelp/philadelphia/extract_good_positive_reviews_for_eval.py -r data/yelp_philadelphia/reviews.filtered-v1.parquet -o data/yelp_philadelphia/reviews.filtered-v1.u1r10-99.parquet
 
 # Identify food-related reviews using OpenAI
 python data_preprocessing/yelp/philadelphia/openai_batch_identify_key_category.v1.py -r data/yelp_philadelphia/reviews.filtered-v1.u1r10-99.parquet -i data/yelp_philadelphia/items.filtered-v1.jsonl.gz -m gpt-4o-mini-2024-07-18 -o data/yelp_philadelphia/review_category/gpt-4o-mini.review-categories
@@ -201,7 +201,7 @@ python data_preprocessing/yelp/philadelphia/openai_batch_summarize_reviews_downl
 
 ```shell
 mkdir -p data/amazon_books/review_summaries
-python data_preprocessing/amazon/openai_batch_summarize_reviews.py --reviews data/amazon_books/reviews.filtered-v1.jsonl.gz --items data/amazon_books/items.filtered-v1.jsonl.gz -m gpt-4o-mini-2025-04-14 -o data/amazon_books/review_summaries/input.v1.gpt-4o-mini.summaries.5revs-5sents -j 5 | tee data/amazon_books/review_summaries/input.v1.gpt-4o-mini.summaries.5revs-5sents.log
+python data_preprocessing/amazon/openai_batch_summarize_reviews.py --reviews data/amazon_books/reviews.filtered-v1.jsonl.gz --items data/amazon_books/items.filtered-v1.jsonl.gz -m gpt-4o-mini-2024-07-18 -o data/amazon_books/review_summaries/input.v1.gpt-4o-mini.summaries.5revs-5sents -j 5 | tee data/amazon_books/review_summaries/input.v1.gpt-4o-mini.summaries.5revs-5sents.log
 python data_preprocessing/amazon/openai_batch_summarize_reviews_download_file.py --batch-ids `grep -o -e "batch_[^']*" data/amazon_books/review_summaries/input.v1.gpt-4o-mini.summaries.5revs-5sents.log` -o data/amazon_books/review_summaries/gpt-4o-mini.summaries.5revs-5sents.v1.jsonl
 ```
 
@@ -209,7 +209,7 @@ python data_preprocessing/amazon/openai_batch_summarize_reviews_download_file.py
 
 ```shell
 mkdir -p data/amazon_clothing/review_summaries
-python data_preprocessing/amazon/openai_batch_summarize_reviews.py --reviews data/amazon_clothing/reviews.filtered-v1.jsonl.gz --items data/amazon_clothing/items.filtered-v1.jsonl.gz -m gpt-4o-mini-2025-04-14 -o data/amazon_clothing/review_summaries/input.v1.gpt-4o-mini.summaries.5revs-5sents -j 5 | tee data/amazon_clothing/review_summaries/input.v1.gpt-4o-mini.summaries.5revs-5sents.log
+python data_preprocessing/amazon/openai_batch_summarize_reviews.py --reviews data/amazon_clothing/reviews.filtered-v1.jsonl.gz --items data/amazon_clothing/items.filtered-v1.jsonl.gz -m gpt-4o-mini-2024-07-18 -o data/amazon_clothing/review_summaries/input.v1.gpt-4o-mini.summaries.5revs-5sents -j 5 | tee data/amazon_clothing/review_summaries/input.v1.gpt-4o-mini.summaries.5revs-5sents.log
 python data_preprocessing/amazon/openai_batch_summarize_reviews_download_file.py --batch-ids `grep -o -e "batch_[^']*" data/amazon_clothing/review_summaries/input.v1.gpt-4o-mini.summaries.5revs-5sents.log` -o data/amazon_clothing/review_summaries/gpt-4o-mini.summaries.5revs-5sents.v1.jsonl
 ```
 

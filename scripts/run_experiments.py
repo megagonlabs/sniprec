@@ -21,8 +21,8 @@ Usage:
     uv run python run_experiments.py config.yaml -n 10
 
 Example configs:
-    - config/experiments/yelp_philadelphia/sniprec/model-ask.gpt-4o-mini.v1.yaml
-    - config/experiments/amazon_books/sniprec/model-ask.gpt-4o-mini.v1.yaml
+    - config/experiments/yelp_philadelphia/sniprec/model-ask.gpt-4o-mini.v2.test.yaml
+    - config/experiments/amazon_books/sniprec/model-ask.gpt-4o-mini.v3.test.yaml
 """
 
 from os import makedirs
@@ -32,6 +32,7 @@ from typing import Any
 import argparse
 import json
 import logging
+import sys
 import time
 
 from pathos.pools import ProcessPool
@@ -42,6 +43,8 @@ import copy
 import numpy as np
 import torch
 import yaml
+
+sys.path.append(path.dirname(path.dirname(path.abspath(__file__))))
 
 from recommenders.llm_sniprec import ItemProfile
 from recommenders.llm_sniprec import LLMSnipRec

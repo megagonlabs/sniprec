@@ -16,15 +16,20 @@ This directory contains YAML configuration files for running experiments with th
 
 ## Example
 
-`config/experiments/yelp_philadelphia/sniprec/model-ask.gpt-4o-mini.v1.yaml`:
+`config/experiments/yelp_philadelphia/sniprec/model-ask.gpt-4o-mini.v2.test.yaml`:
 
 ```yaml
-path_seeds: data/yelp_philadelphia/split-v1/val.anonymized.gpt-4o-mini.jsonl
-path_conversations: output/yelp_philadelphia/conv.gpt-4o-mini.gpt-4o-mini.v1.json
-label: yelp_philadelphia/sniprec/model-ask.gpt-4o-mini.v1
+# Ask by model
+# Question: rephrased to narrow down the search space
+# Parser: improved (v1)
+# Expander: opposite, support, paraphrase
+# Retrieval: Top 500, weighted by RRF
+# Validator: Reranking, min entailment 0.2
+path_seeds: data/yelp_philadelphia/split-v1/eval.anonymized.gpt-4o-mini.jsonl
+label: test/yelp_philadelphia/sniprec/model-ask.gpt-4o-mini.v2
 num_turns: 5
-first_question: "Hello, which category of restaurants are you looking for?"
+first_question: "Hello, what category of restaurant are you looking for?"
 path_config:
   user_simulator: config/user_simulator/yelp_philadelphia/gpt-4o-mini.v1.yaml
-  recommender: config/recommender/yelp_philadelphia/sniprec/model-ask.gpt-4o-mini.v1.yaml
+  recommender: config/recommender/yelp_philadelphia/sniprec/model-ask.gpt-4o-mini.v2.yaml
 ```
