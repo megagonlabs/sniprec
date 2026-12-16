@@ -66,7 +66,7 @@ llm:
     - Focus on answering the Recommender's questions. Do not proactively ask questions such as, "What kinds of restaurants are there?" or "Can you tell me about different cuisines in the area?"
 item_info:
   use_attributes: true
-  path_summary: data/yelp_philadelphia/gpt4o-mini.summaries.5revs-5sents.v1.anonymized.gpt-4o-mini.jsonl
+  path_summary: data/yelp_philadelphia/gpt-4o-mini.summaries.5revs-5sents.v1.anonymized.gpt-4o-mini.jsonl
   include_negative_summary: false
 ```
 </details>

@@ -1,0 +1,11 @@
+# Dataset: Yelp Philadelphia
+# Faiss for review snippets
+# Top-k: 100
+# Scoring: RRF
+path_seeds: data/yelp_philadelphia/split-v1/eval.anonymized.gpt-4o-mini.jsonl
+label: test/yelp_philadelphia/baseline/snippet.llama-v3p3-70b.v1
+num_turns: 5
+first_question: "Hello, what category of restaurant are you looking for?"
+path_config:
+  user_simulator: config/user_simulator/yelp_philadelphia/gpt-4o-mini.v1.yaml
+  recommender: config/recommender/yelp_philadelphia/baseline/snippet.llama-v3p3-70b.v1.yaml
